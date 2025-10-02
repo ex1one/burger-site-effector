@@ -1,0 +1,100 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.2.4/schema.json",
+	"root": false,
+	"vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+	"files": { "includes": ["/.ts*", "./*.js", "!/node_modules"] },
+	"formatter": { "enabled": true, "indentStyle": "tab", "indentWidth": 1 },
+	"linter": {
+		"enabled": true,
+		"domains": { "test": "recommended", "react": "recommended" },
+		"rules": {
+			"a11y": "off",
+			"nursery": { "noImportCycles": "error" },
+			"suspicious": {
+				"noExplicitAny": "error",
+				"noConfusingVoidType": "error",
+				"noEmptyBlockStatements": "error",
+				"noArrayIndexKey": "error",
+				"noConsole": "error",
+				"noAlert": "error",
+				"noConstEnum": "error",
+				"noBitwiseOperators": "error",
+				"noCatchAssign": "error",
+				"noConstantBinaryExpressions": "error",
+				"noUnassignedVariables": "error",
+				"noVar": "error",
+				"useAdjacentOverloadSignatures": "error",
+				"useDefaultSwitchClauseLast": "error",
+				"useIsArray": "error"
+			},
+			"correctness": {
+				"useExhaustiveDependencies": {
+					"level": "warn",
+					"fix": "unsafe",
+					"options": {
+						"hooks": [
+							{ "name": "useDispatch", "stableResult": true },
+							{ "name": "useNavigate", "stableResult": true },
+							{ "name": "useState", "stableResult": [1] },
+							{ "name": "useBoolean", "stableResult": [1] }
+						]
+					}
+				},
+				"noUnusedVariables": "error",
+				"noUnusedImports": "error"
+			},
+			"complexity": {
+				"noForEach": "off",
+				"noUselessFragments": "warn",
+				"noFlatMapIdentity": "error",
+				"noBannedTypes": "error",
+				"noCommaOperator": "error",
+				"noEmptyTypeParameters": "error"
+			},
+			"style": {
+				"noImplicitBoolean": "off",
+				"noNonNullAssertion": "warn",
+				"useBlockStatements": "error",
+				"useConsistentCurlyBraces": "error",
+				"useDefaultParameterLast": "error",
+				"useSelfClosingElements": "error",
+				"noParameterAssign": "error",
+				"useAsConstAssertion": "error",
+				"useEnumInitializers": "error",
+				"useSingleVarDeclarator": "error",
+				"useNumberNamespace": "error",
+				"noInferrableTypes": "error",
+				"noUselessElse": "error",
+				"useNamingConvention": "off"
+			},
+			"performance": { "noAccumulatingSpread": "off" }
+		}
+	},
+	"javascript": { "formatter": { "quoteStyle": "single", "lineWidth": 120 } },
+	"css": {
+		"assist": { "enabled": true },
+		"formatter": { "enabled": true },
+		"parser": { "cssModules": true }
+	},
+	"assist": {
+		"enabled": true,
+		"actions": {
+			"source": {
+				"useSortedAttributes": "on",
+				"organizeImports": {
+					"level": "on",
+					"options": {
+						"groups": [
+							["react"],
+							[":PACKAGE_WITH_PROTOCOL:", ":PACKAGE:", "!effector", "!effector-react"],
+							":BLANK_LINE:",
+							["$", "$/", ":ALIAS:", ":PATH:", "!/.css"],
+							":BLANK_LINE:",
+							["**/.css", ".*css"]
+						]
+					}
+				}
+			}
+		}
+	}
+}

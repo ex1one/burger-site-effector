@@ -1,0 +1,32 @@
+{
+	"name": "burger-site-effector",
+	"version": "0.0.0",
+	"description": "Бургер сайт на стеке: React, Effector",
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"build": "tsc -b && vite build",
+		"lint": "eslint .",
+		"preview": "vite preview"
+	},
+	"dependencies": {
+		"@types/ramda": "0.31.1",
+		"effector": "23.4.4",
+		"effector-react": "23.3.0",
+		"ramda": "0.31.3",
+		"react": "19.1.1",
+		"react-dom": "19.1.1"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.2.4",
+		"@effector/swc-plugin": "0.8.1",
+		"@swc/core": "1.13.5",
+		"@types/react": "19.1.13",
+		"@types/react-dom": "19.1.9",
+		"@vitejs/plugin-react-swc": "4.1.0",
+		"effector-logger": "0.15.0",
+		"globals": "16.4.0",
+		"typescript": "5.8.3",
+		"vite": "7.1.7"
+	}
+}
